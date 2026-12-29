@@ -2,6 +2,8 @@
 jupyterlite-core==0.7.4
 jupyterlab~=4.5.1
 notebook~=7.5.1
+# Plain HTML pages, make_pages.py
+nbconvert>=7.17,<8
 
 # Python kernel (optional)
 jupyterlite-pyodide-kernel==0.7.1

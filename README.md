@@ -8,7 +8,14 @@ JupyterLite deployed as a static site to GitHub Pages: https://chenshuo.github.i
 rm -rf _output .jupyterlite.doit.db
 jupyter lite build --contents content
 python3 patch_anchors.py _output
+python3 make_pages.py _output
 python3 -m http.server -d _output
 ```
 
+## Plain HTML pages
 
+Search engines cannot read JupyterLite, so `make_pages.py` also publishes each
+notebook in `content/dsp` as an HTML page (`dsp/NAME.html`), with `00-intro` as
+the front page, and writes `sitemap.xml`. When adding a notebook, add its title
+and description to `PAGES`. `captions.json` holds the captions of the pictures;
+it is generated from the book by `make captions` there.

@@ -109,6 +109,10 @@ await mermaid.run({querySelector: '.mermaid'});
 FORWARD = '''<script>if (/[?&]path=/.test(location.search)) location.replace('lab/index.html' + location.search + location.hash);</script>
 '''
 
+# JupyterLite reads this from the index.html of every parent directory, and does
+# not start without it.
+LITE_CONFIG = '<script id="jupyter-config-data" type="application/json" data-jupyter-lite-root=".">{}</script>\n'
+
 PLOTLY_JS = re.compile(r'<script[^>]*src="https://cdn\.plot\.ly/[^>]*></script>')
 
 
@@ -264,7 +268,7 @@ def page(name, body):
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-{FORWARD if home else ''}<link rel="icon" href="data:,">
+{LITE_CONFIG + FORWARD if home else ''}<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">

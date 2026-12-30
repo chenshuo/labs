@@ -30,7 +30,7 @@ from pygments.formatters import HtmlFormatter
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'content', 'dsp')
 BASE = 'https://www.chenshuo.com/labs/'
-SITE = '数字信号处理实验笔记'
+SITE = '数字信号处理 Python 实验笔记'
 HOME = '00-intro'
 
 # name: (title, description, picture shown when the page is shared)

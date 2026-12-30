@@ -1,5 +1,7 @@
 # Shuo Chen's lab notes
 
+Companion notebooks of the DSP lab notes (PDF, in Chinese): [音频数字信号处理入门：Python 与 STM32 实验笔记](https://nuedc.org/dsp.pdf)
+
 JupyterLite deployed as a static site to GitHub Pages: https://chenshuo.github.io/labs
 
 ## Local build and preview

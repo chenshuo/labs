@@ -28,6 +28,8 @@ import nbformat
 from nbconvert import HTMLExporter
 from pygments.formatters import HtmlFormatter
 
+from analytics import GTAG
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = 'https://www.chenshuo.com/labs/'
 SITE = '数字信号处理 Python 实验笔记'
@@ -319,7 +321,7 @@ def page(book, name, body):
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-{'' if book else LITE_CONFIG + FORWARD}<link rel="icon" href="data:,">
+{'' if book else LITE_CONFIG + FORWARD}{GTAG}<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Inject a small anchor-scrolling helper into JupyterLite's index.html files.
+"""Inject a small anchor-scrolling helper and the Google Analytics tag into
+JupyterLite's index.html files.
 
 JupyterLite loads notebooks asynchronously after the page loads, and JupyterLab
 4's markdown sanitizer rewrites <a id="foo"> to <a data-jupyter-id="foo">
@@ -15,6 +16,8 @@ Usage: patch_anchors.py OUTPUT_DIR
 import os
 import re
 import sys
+
+from analytics import GTAG
 
 START = '<!-- jupyterlite-anchor-scroll -->'
 END = '<!-- /jupyterlite-anchor-scroll -->'
@@ -88,7 +91,7 @@ def main():
         html = open(path, encoding='utf-8').read()
         html = pat.sub('', html)
         assert '</head>' in html, f'no </head> in {path}'
-        html = html.replace('</head>', SNIPPET + '</head>', 1)
+        html = html.replace('</head>', SNIPPET.replace(END, GTAG + END) + '</head>', 1)
         open(path, 'w', encoding='utf-8').write(html)
         print('patched', path)
 

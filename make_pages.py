@@ -88,6 +88,9 @@ RS_PAGES = {
     '03-bch': ('Reed-Solomon 纠错码：编码与解码的 Python 实现',
                '用 Python 从头实现 Reed-Solomon 纠错码：生成多项式、系统编码、syndrome、Berlekamp-Massey 算法、Chien 搜索和 Forney 算法，以及二元 BCH 码。',
                None),
+    '03b-product': ('Reed-Solomon 乘积码：修复一幅《蒙娜丽莎》',
+                    '用 Python 实现 Reed-Solomon 乘积码：给《蒙娜丽莎》加上条纹和噪点，行、列交替迭代译码，再把译码失败的行标成擦除。',
+                    None),
 }
 
 # directory in content/: (site name, link of the site name, pages)

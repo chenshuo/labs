@@ -98,6 +98,12 @@ ECC_PAGES = {
     '01-hamming': ('Hamming 码与 ECC 内存的 Python 实现',
                    '用 Python 实现 Hamming(7, 4) 码的编码和译码，用生成矩阵和监督矩阵求最小码距，再实现 ECC 内存用的 Hsiao(72, 64) SEC-DED 码。',
                    None),
+    '02-hadamard': ('Hadamard 码：水手号的纠错码与快速 Hadamard 变换',
+                    '用 Python 实现水手号火星探测器的 Hadamard [32, 6, 16] 码：最小距离译码、majority logic 译码、快速 Walsh-Hadamard 变换软判决译码，以及 CDMA 的 Walsh 码。',
+                    None),
+    '03-golay': ('Golay 码的 Python 实现',
+                 '用 Python 实现 Golay [23, 12, 7] 码：求最小码距，验证它是完备码，用伴随式查表译码，再和旅行者号用的扩展 Golay [24, 12, 8] 码比较。',
+                 None),
 }
 
 # directory in content/: (site name, link of the site name, pages)

@@ -82,6 +82,9 @@ RS_PAGES = {
     '02-erasure': ('Reed-Solomon 擦除码：编码、系统码与解码的 Python 实现',
                    '用 Python 实现 Reed-Solomon 擦除码(erasure code)：Vandermonde 矩阵编码、系统码、Gauss 消元法求逆，把文字分存 9 块盘，坏掉任意 3 块都能恢复。',
                    None),
+    '02b-cauchy': ('Cauchy Reed-Solomon 码：只用异或的擦除码',
+                   '用 Python 实现 Cauchy Reed-Solomon 码：把有限域乘法展开成 0/1 矩阵，编码和解码只用异或，再挑选矩阵减少异或次数。',
+                   None),
 }
 
 # directory in content/: (site name, link of the site name, pages)

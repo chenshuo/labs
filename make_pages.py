@@ -79,6 +79,9 @@ RS_PAGES = {
     '01-gf256': ('多项式编码与有限域 GF(256) 的 Python 实现',
                  '用 Python 理解 Reed-Solomon 码的基础：用多项式增加冗余，丢了数据也能恢复；用对数表和指数表实现有限域 GF(256) 的四则运算。',
                  None),
+    '02-erasure': ('Reed-Solomon 擦除码：编码、系统码与解码的 Python 实现',
+                   '用 Python 实现 Reed-Solomon 擦除码(erasure code)：Vandermonde 矩阵编码、系统码、Gauss 消元法求逆，把文字分存 9 块盘，坏掉任意 3 块都能恢复。',
+                   None),
 }
 
 # directory in content/: (site name, link of the site name, pages)

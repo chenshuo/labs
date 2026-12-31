@@ -93,10 +93,18 @@ RS_PAGES = {
                     None),
 }
 
+# notebook name: (title, description, title in the PDF or None)
+ECC_PAGES = {
+    '01-hamming': ('Hamming 码与 ECC 内存的 Python 实现',
+                   '用 Python 实现 Hamming(7, 4) 码的编码和译码，用生成矩阵和监督矩阵求最小码距，再实现 ECC 内存用的 Hsiao(72, 64) SEC-DED 码。',
+                   None),
+}
+
 # directory in content/: (site name, link of the site name, pages)
 BOOKS = {
     'dsp': (SITE, None, PAGES),
     'reedsolomon': ('Reed-Solomon 纠错码 Python 实验', 'https://nuedc.org/reedsolomon.pdf', RS_PAGES),
+    'ecc': ('Hamming、Hadamard、Golay 纠错码实验', 'https://nuedc.org/ecc.pdf', ECC_PAGES),
 }
 
 CSS = '''

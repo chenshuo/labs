@@ -8,8 +8,9 @@ code, saved outputs, a title and a description.  Pictures and sounds go to
 separate files in BOOK/media/, and each picture gets a caption from
 captions.json (written by tools/captions.py of the book, from the PDF).
 
-dsp/00-intro.ipynb becomes the front page index.html, in place of JupyterLite's
-own, which only redirects to lab/.  sitemap.xml lists all pages and pictures.
+BOOK/00-intro.ipynb, if there is one, becomes BOOK/index.html.  The front page
+index.html lists all books and their notebooks, in place of JupyterLite's own,
+which only redirects to lab/.  sitemap.xml lists all pages and pictures.
 
 Usage: make_pages.py OUTPUT_DIR   (after "jupyter lite build")
 """
@@ -113,6 +114,16 @@ BOOKS = {
     'ecc': ('Hamming、Hadamard、Golay 纠错码实验', 'https://nuedc.org/ecc.pdf', ECC_PAGES),
 }
 
+# The front page: title, description, and a line about each book.
+FRONT = ('Python 交互实验：数字信号处理与纠错码',
+         '陈硕的 Python 交互实验：数字信号处理(DSP)、Reed-Solomon 码、Hamming 码、Hadamard 码和 Golay 码。在浏览器里直接运行，不用装软件。')
+INTRO = {
+    'dsp': '卷积、滤波、FFT、时频谱、采样、变调、音频指纹。配套笔记：'
+           '<a href="https://nuedc.org/dsp.pdf">音频数字信号处理入门：Python 与 STM32 实验笔记</a>。',
+    'reedsolomon': '从有限域算术到擦除码、纠错码和乘积码。配套笔记：<a href="https://nuedc.org/reedsolomon.pdf">PDF</a>。',
+    'ecc': '几种经典的短码：编码、译码和最小码距。配套笔记：<a href="https://nuedc.org/ecc.pdf">PDF</a>。',
+}
+
 CSS = '''
 body { margin: 0 auto; padding: 0 16px 48px; max-width: 860px; color: #222; background: #fff;
        font: 16px/1.75 -apple-system, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
@@ -187,8 +198,7 @@ def convert(book, name, outdir, captions):
     """Return the body of the page and the [(picture URL, caption)] in it."""
     nb = nbformat.read(os.path.join(ROOT, 'content', book, name + '.ipynb'), as_version=4)
     pages = BOOKS[book][2]
-    prefix = f'{book}/' if name == HOME else ''
-    lite = ('' if name == HOME else '../') + f'lab/index.html?path={book}/{name}.ipynb'
+    lite = f'../lab/index.html?path={book}/{name}.ipynb'
     pictures, count, heading, anchor, notes = [], 0, name, '', {}
     plotly_loaded = False
 
@@ -198,7 +208,7 @@ def convert(book, name, outdir, captions):
             count += 1
             stem = f'{name}-{count}'
         write(os.path.join(outdir, book, 'media', stem + suffix), data)
-        return f'{prefix}media/{stem}{suffix}'
+        return f'media/{stem}{suffix}'
 
     for i, c in enumerate(nb.cells):
         if c.cell_type == 'markdown':
@@ -258,7 +268,7 @@ def convert(book, name, outdir, captions):
             body = body[:a] + note + body[a:]
     body = re.sub(r' id="cell-id=[^"]*"', '', body)
 
-    # Links between notebooks go to the pages; relative paths need the prefix.
+    # Links between notebooks go to the pages.
     def link(m):
         attr, url = m.group(1), m.group(2)
         if re.match(r'[a-z]+:|#|/|\.\./|media/|' + book + '/', url) or 'lab/index.html' in url:
@@ -266,14 +276,14 @@ def convert(book, name, outdir, captions):
         n = re.match(r'([\w-]+)\.ipynb(#.*)?$', url)
         if n and n.group(1) in pages:
             if n.group(1) == HOME:
-                return f'{attr}="{"./" if name == HOME else "../"}{n.group(2) or ""}"'
-            return f'{attr}="{prefix}{n.group(1)}.html{n.group(2) or ""}"'
-        return f'{attr}="{prefix}{url}"'
+                return f'{attr}="./{n.group(2) or ""}"'
+            return f'{attr}="{n.group(1)}.html{n.group(2) or ""}"'
+        return m.group(0)
     body = re.sub(r'\b(href|src)="([^"]*)"', link, body)
     for m in re.finditer(r'<img\b[^>]*>', body):
         src, alt = re.search(r'src="([^"]*)"', m.group(0)), re.search(r'alt="([^"]*)"', m.group(0))
         if 'media/' not in src.group(1):
-            path = src.group(1).removeprefix(f'{book}/')
+            path = src.group(1)
             if not alt or not alt.group(1):
                 sys.exit(f'{name}: no alt text for {path}')
             if not re.match('[a-z]+:', path):
@@ -282,32 +292,34 @@ def convert(book, name, outdir, captions):
 
 
 def page(book, name, body):
-    site, site_url, pages = BOOKS[book]
+    """The page of a notebook, or the front page if book is None."""
+    site, site_url, pages = BOOKS[book] if book else (FRONT[0], None, {HOME: (*FRONT, None)})
     title, desc, thumb = pages[name]
     home = name == HOME
-    up = '' if home else '../'
-    url = BASE + ('' if home else f'{book}/{name}.html')
+    url = BASE + (f'{book}/' if book else '') + ('' if home else f'{name}.html')
     full = title if home else f'{title} | {site}'
     image = f'{BASE}{book}/figs/home/{thumb}.png' if thumb else ''
-    data = {'@context': 'https://schema.org', '@type': 'TechArticle', 'headline': title, 'description': desc,
+    data = {'@context': 'https://schema.org', '@type': 'TechArticle' if book else 'CollectionPage', 'headline': title, 'description': desc,
             'inLanguage': 'zh-CN', 'url': url, 'author': {'@type': 'Person', 'name': '陈硕', 'alternateName': 'Shuo Chen'}}
     if image:
         data['image'] = image
     names = [n for n in pages if n != HOME]
     k = names.index(name) if not home else -1
-    nav = [f'<a href="{site_url or up or "./"}">{site}</a>']
+    nav = ['<a href="../">全部实验</a>'] if book else []
+    if not home:
+        nav.append(f'<a href="{site_url or "./"}">{site}</a>')
     if k > 0:
         nav.append(f'<a href="{names[k - 1]}.html" rel="prev">上一章</a>')
     if 0 <= k < len(names) - 1:
         nav.append(f'<a href="{names[k + 1]}.html" rel="next">下一章</a>')
-    nav = ''.join(nav) if not home else ''
-    run = f'<a class="run" href="{up}lab/index.html?path={book}/{name}.ipynb">在浏览器里运行</a>'
+    nav = ''.join(nav)
+    run = f'<a class="run" href="../lab/index.html?path={book}/{name}.ipynb">在浏览器里运行</a>' if book else ''
     e = html.escape
     return f'''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-{LITE_CONFIG + FORWARD if home else ''}<link rel="icon" href="data:,">
+{'' if book else LITE_CONFIG + FORWARD}<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
@@ -334,12 +346,24 @@ def page(book, name, body):
 '''
 
 
+def front():
+    """Body of the front page."""
+    e = html.escape
+    out = [f'<h1>{e(FRONT[0])}</h1>\n<p>在浏览器里直接运行，不用装软件。也可以先看网页，里面有代码和运行结果。</p>']
+    for book, (site, _, pages) in BOOKS.items():
+        head = f'<a href="{book}/">{e(site)}</a>' if HOME in pages else e(site)
+        items = '\n'.join(f'<li><a href="{book}/{n}.html">{e(t[0])}</a></li>' for n, t in pages.items() if n != HOME)
+        out.append(f'<h2 id="{book}">{head}</h2>\n<p>{INTRO[book]}</p>\n<ul>\n{items}\n</ul>')
+    return '\n'.join(out)
+
+
 def main():
     outdir = sys.argv[1] if len(sys.argv) > 1 else '_output'
     with open(os.path.join(ROOT, 'captions.json'), encoding='utf-8') as f:
         captions = json.load(f)
     e = html.escape
-    urls = []
+    write(os.path.join(outdir, 'index.html'), page(None, HOME, front()))
+    urls = [f'<url><loc>{BASE}</loc></url>']
     for book, (_, _, pages) in BOOKS.items():
         src = os.path.join(ROOT, 'content', book)
         found = {os.path.basename(p)[:-6] for p in glob.glob(os.path.join(src, '*.ipynb'))}
@@ -350,10 +374,10 @@ def main():
                 shutil.copytree(os.path.join(src, sub), os.path.join(outdir, book, sub), dirs_exist_ok=True)
         for name in pages:
             body, pictures = convert(book, name, outdir, captions)
-            path = 'index.html' if name == HOME else f'{book}/{name}.html'
+            path = f'{book}/' + ('index' if name == HOME else name) + '.html'
             write(os.path.join(outdir, path), page(book, name, body))
             images = ''.join(f'<image:image><image:loc>{e(u)}</image:loc></image:image>' for u, _ in dict(pictures).items())
-            urls.append(f'<url><loc>{BASE}{"" if name == HOME else path}</loc>{images}</url>')
+            urls.append(f'<url><loc>{BASE}{path.removesuffix("index.html")}</loc>{images}</url>')
             print(f'{path}: {len(body) // 1024} KB, {len(pictures)} pictures')
     write(os.path.join(outdir, 'sitemap.xml'),
           '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

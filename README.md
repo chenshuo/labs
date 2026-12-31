@@ -17,7 +17,8 @@ python3 -m http.server -d _output
 ## Plain HTML pages
 
 Search engines cannot read JupyterLite, so `make_pages.py` also publishes each
-notebook in `content/dsp` as an HTML page (`dsp/NAME.html`), with `00-intro` as
-the front page, and writes `sitemap.xml`. When adding a notebook, add its title
-and description to `PAGES`. `captions.json` holds the captions of the pictures;
+notebook as an HTML page (`BOOK/NAME.html`), with `00-intro` as `BOOK/index.html`,
+a front page that lists all books, and `sitemap.xml`. When adding a notebook, add
+its title and description to `PAGES`, `RS_PAGES` or `ECC_PAGES`; for a new book,
+also add it to `BOOKS` and `INTRO`. `captions.json` holds the captions of the pictures;
 it is generated from the book by `make captions` there.

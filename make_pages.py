@@ -32,7 +32,7 @@ from analytics import GTAG
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = 'https://www.chenshuo.com/labs/'
-SITE = '数字信号处理 Python 实验笔记'
+SITE = '数字信号处理 Python 实验'
 HOME = '00-intro'
 
 # name: (title, description, picture shown when the page is shared)
@@ -122,8 +122,8 @@ FRONT = ('Python 交互实验：数字信号处理与纠错码',
 INTRO = {
     'dsp': '卷积、滤波、FFT、时频谱、采样、变调、音频指纹。配套笔记：'
            '<a href="https://nuedc.org/dsp.pdf">音频数字信号处理入门：Python 与 STM32 实验笔记</a>。',
-    'reedsolomon': '从有限域算术到擦除码、纠错码和乘积码。配套笔记：<a href="https://nuedc.org/reedsolomon.pdf">PDF</a>。',
-    'ecc': '几种经典的短码：编码、译码和最小码距。配套笔记：<a href="https://nuedc.org/ecc.pdf">PDF</a>。',
+    'reedsolomon': '从有限域算术到擦除码、纠错码和乘积码。配套笔记：<a href="https://nuedc.org/reedsolomon.pdf">Reed-Solomon 纠错码原理与 Python 实验</a>。',
+    'ecc': '几种经典的短码：编码、译码和最小码距。配套笔记：<a href="https://nuedc.org/ecc.pdf">Hamming、Hadamard、Golay 纠错码实验</a>。',
 }
 
 CSS = '''
